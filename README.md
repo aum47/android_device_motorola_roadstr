@@ -22,12 +22,12 @@ Dimensions              | 159.9 x 74 x 6 mm (6.30 x 2.91 x 0.24 in)
 Display                 | 6.7 inches, P-OLED, 120Hz, PWM, HDR10+, 4500 nits (peak)
 Resolution              | 1220 x 2712 pixels, 20:9 ratio (~446 ppi density)
 
-Recovery        | r14.0
+Recovery        | r12.0.8
 :---------------|:---------------------------
 Variant         | 6.6
 
 > [!NOTE]
-> W.I.P/Almost Done, expect bugs
+> Unofficial Build, expect bugs
 
 ## Checklist
 
@@ -36,6 +36,8 @@ Variant         | 6.6
 - [x] Installing/flashing Images and Zips
 - [x] Torch
 - [x] Browsing/Editing files
+- [x] Backup/Restore
+- [x] FastbootD
 - [x] MTP
 - [x] ADB/Sideload
 - [x] Decryption
@@ -43,6 +45,7 @@ Variant         | 6.6
 - [ ] Vibration/Haptics
 - [x] Battery
 - [x] Customization
+- [x] Screen/Brightness
 - [x] KernelSU/Magisk Module Managers
 - [x] Other OrangeFox Features
 
