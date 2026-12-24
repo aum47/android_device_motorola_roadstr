@@ -1,5 +1,4 @@
 import /init.recovery.encryption.rc
-import /init.recovery.qcom_decrypt.fbe.rc
 
 # Set SELinux to Permissive
 on early-init
@@ -23,6 +22,7 @@ on late-init
 on fs
     wait /dev/block/platform/soc/${ro.boot.bootdevice}
     symlink /dev/block/platform/soc/${ro.boot.bootdevice} /dev/block/bootdevice
+    start vendor.qseecomd
 
     # Make ADSP load from /firmware
     write /proc/sys/kernel/firmware_config/force_sysfs_fallback 1
@@ -70,4 +70,3 @@ service roadstr-flashlight /system/bin/roadstr_flashlight.sh
     group root
     seclabel u:r:recovery:s0
 
-import /init.recovery.qcom_decrypt.rc

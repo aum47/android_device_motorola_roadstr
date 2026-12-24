@@ -1,0 +1,7 @@
+service vendor.qseecom-hal-1-0 /vendor/bin/hw/vendor.qti.hardware.qseecom@1.0-service
+    user root
+    group root
+    interface aidl vendor.qti.hardware.qseecom
+    setenv LD_LIBRARY_PATH /vendor/lib64:/vendor/lib64/hw:/system/lib64:/bin
+    seclabel u:r:recovery:s0
+    disabled

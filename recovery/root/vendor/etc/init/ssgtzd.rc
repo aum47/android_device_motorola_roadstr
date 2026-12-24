@@ -3,13 +3,13 @@
 # SPDX-License-Identifier: Apache-2.0
 
 on post-fs-data
-    mkdir /data/vendor/qwes 0755 system system
+    mkdir /data/vendor/qwes 0755 root root
 
 service vendor.ssgtzd /vendor/bin/ssgtzd
-    user system
-    group system oem_2912 wakelock
-    socket ssgtzd stream 0660 system oem_2912
-    socket ssgtzd_opener stream 0660 system system
+    user root
+    group root
+    socket ssgtzd stream 0660 root root
+    socket ssgtzd_opener stream 0660 root root
     capabilities WAKE_ALARM BLOCK_SUSPEND
     setenv LD_LIBRARY_PATH /vendor/lib64:/vendor/lib64/hw:/system/lib64:/bin
     seclabel u:r:recovery:s0

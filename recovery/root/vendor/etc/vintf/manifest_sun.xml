@@ -27,9 +27,6 @@
     <hal format="aidl" override="true">
         <name>android.hardware.security.keymint</name>
     </hal>
-    <hal format="aidl" override="true">
-        <name>android.hardware.weaver</name>
-    </hal>
     <hal format="aidl">
         <name>com.motorola.hardware.biometric.fingerprint</name>
         <version>2</version>
