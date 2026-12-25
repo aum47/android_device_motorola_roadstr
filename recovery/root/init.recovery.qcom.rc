@@ -36,8 +36,9 @@ on fs
     # We want to load this BEFORE "twrp.modules.loaded=true"
     mkdir /mnt/vendor/persist/
     mount ext4 /dev/block/bootdevice/by-name/persist /mnt/vendor/persist/ ro
+    setprop vendor.fs.mounted 1
 
-on property:twrp.modules.loaded=true
+on property:twrp.modules.loaded=true && property:vendor.fs.mounted=1
     # Boot ADSP via remoteproc0 for PMIC Glink
     wait /vendor/firmware_mnt/image/adsp.mdt 5
     wait /sys/class/remoteproc/remoteproc0/state 5
