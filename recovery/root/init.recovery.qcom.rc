@@ -26,11 +26,11 @@ on fs
 
     # Make ADSP load from /firmware
     write /proc/sys/kernel/firmware_config/force_sysfs_fallback 1
+    write /sys/module/firmware_class/parameters/path /firmware/image
 
     # Mount firmware - Needed for ADSP firmwares
-    mkdir /vendor/firmware_mnt 0771 system system
-    mount ext4 /dev/block/bootdevice/by-name/modem${ro.boot.slot_suffix} /vendor/firmware_mnt ro
-    symlink /vendor/firmware_mnt /firmware
+    mkdir /firmware 0771 system system
+    mount ext4 /dev/block/bootdevice/by-name/modem${ro.boot.slot_suffix} /firmware ro
 
     # Mount persist - Needed for haptics
     # We want to load this BEFORE "twrp.modules.loaded=true"
@@ -40,7 +40,7 @@ on fs
 
 on property:twrp.modules.loaded=true && property:vendor.fs.mounted=1
     # Boot ADSP via remoteproc0 for PMIC Glink
-    wait /vendor/firmware_mnt/image/adsp.mdt 5
+    wait /firmware/image/adsp.mdt 5
     wait /sys/class/remoteproc/remoteproc0/state 5
     write /sys/class/remoteproc/remoteproc0/state start
 
