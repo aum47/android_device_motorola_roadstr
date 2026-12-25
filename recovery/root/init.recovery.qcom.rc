@@ -34,8 +34,14 @@ on fs
 
     # Mount persist - Needed for haptics
     # We want to load this BEFORE "twrp.modules.loaded=true"
-    mkdir /mnt/vendor/persist/
-    mount ext4 /dev/block/bootdevice/by-name/persist /mnt/vendor/persist/ rw
+    wait /dev/block/bootdevice/by-name/persist 5
+    mkdir /mnt/vendor/persist 0771 system system
+    mount ext4 /dev/block/bootdevice/by-name/persist /mnt/vendor/persist rw
+
+    mkdir /persist 0771 system system
+    mount none /mnt/vendor/persist /persist bind
+    chmod 0771 /persist
+    chown system system /persist
     setprop vendor.fs.mounted 1
 
 on property:twrp.modules.loaded=true && property:vendor.fs.mounted=1
