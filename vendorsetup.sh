@@ -70,7 +70,7 @@ if [ "$FOX_BUILD_DEVICE" = "$FDEVICE" ]; then
 
 	# Fox Settings
 	export FOX_VARIANT="crypto"
-	export FOX_USE_DATA_RECOVERY_FOR_SETTINGS=1
+	# export FOX_USE_DATA_RECOVERY_FOR_SETTINGS=1
 	export FOX_MAINTAINER_PATCH_VERSION="$(date -d "1 hour" +%Y%m%d%H%M)"
 	export FOX_ALLOW_EARLY_SETTINGS_LOAD=1
 	export FOX_RESET_SETTINGS="disabled"
