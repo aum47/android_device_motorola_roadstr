@@ -75,6 +75,10 @@ if [ "$FOX_BUILD_DEVICE" = "$FDEVICE" ]; then
 	export FOX_ALLOW_EARLY_SETTINGS_LOAD=1
 	export FOX_RESET_SETTINGS="disabled"
 	export FOX_NO_BLANK_DT2W=1
+
+	# Maintainer Settings
+	export OF_MAINTAINER="aum47"
+	export FOX_BUILD_TYPE="Unofficial"
 else
 	echo "I: vendorsetup.sh skipped; device mismatch or environment issue."
 fi
