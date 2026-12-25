@@ -38,16 +38,14 @@ on fs
     mount ext4 /dev/block/bootdevice/by-name/persist /mnt/vendor/persist/ ro
 
 on property:twrp.modules.loaded=true
-    # Load ADSP firmware for PMIC
-    wait /sys/kernel/boot_adsp/boot
-    write /sys/kernel/boot_adsp/boot 1
-
-    # Fixes Battery Percentage and USB-OTG
+    # Boot ADSP via remoteproc0 for PMIC Glink
+    wait /vendor/firmware_mnt/image/adsp.mdt 5
+    wait /sys/class/remoteproc/remoteproc0/state 5
     write /sys/class/remoteproc/remoteproc0/state start
 
-    wait /sys/class/power_supply/battery
-
-    start health-hal-2-1
+    # Wait for PMIC Glink battery sysfs, then re-init QTI AIDL Health HAL
+    wait /sys/class/power_supply/battery/capacity 10
+    restart vendor.health-default
 
     # Vibration: load the Awinic haptics driver, wait for its LED node, then start the HAL
     # insmod /lib/modules/aw_haptic_hv_v1_5.ko
