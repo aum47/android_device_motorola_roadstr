@@ -28,8 +28,9 @@ on fs
     write /proc/sys/kernel/firmware_config/force_sysfs_fallback 1
 
     # Mount firmware - Needed for ADSP firmwares
-    mkdir /firmware
-    mount ext4 /dev/block/by-name/modem${ro.boot.slot_suffix} /firmware ro
+    mkdir /vendor/firmware_mnt 0771 system system
+    mount ext4 /dev/block/bootdevice/by-name/modem${ro.boot.slot_suffix} /vendor/firmware_mnt ro
+    symlink /vendor/firmware_mnt /firmware
 
     # Mount persist - Needed for haptics
     # We want to load this BEFORE "twrp.modules.loaded=true"
@@ -42,14 +43,14 @@ on property:twrp.modules.loaded=true
     write /sys/kernel/boot_adsp/boot 1
 
     # Fixes Battery Percentage and USB-OTG
-    write /sys/class/remoteproc/remoteproc1/state start
+    write /sys/class/remoteproc/remoteproc0/state start
 
     wait /sys/class/power_supply/battery
 
     start health-hal-2-1
 
     # Vibration: load the Awinic haptics driver, wait for its LED node, then start the HAL
-    insmod /lib/modules/aw_haptic_hv_v1_5.ko
+    # insmod /lib/modules/aw_haptic_hv_v1_5.ko
     wait /sys/class/leds/vibrator/activate 5
     chown system system /sys/class/leds/vibrator/activate
     chown system system /sys/class/leds/vibrator/duration
