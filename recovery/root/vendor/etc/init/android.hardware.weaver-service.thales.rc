@@ -1,8 +1,7 @@
 service weaver_hal_service /vendor/bin/hw/android.hardware.weaver-service.thales
-    class hal
-    user  vendor_thales_weaver
-    group vendor_thales_weaver
+    user root
+    group root
+    setenv LD_LIBRARY_PATH /vendor/lib64:/vendor/lib64/hw:/system/lib64:/bin
+    seclabel u:r:recovery:s0
     disabled
-
-on init && property:ro.boot.strongbox_support=true
-    start weaver_hal_service
+    interface aidl android.hardware.weaver.IWeaver/default

@@ -9,20 +9,25 @@ service prepdecrypt /system/bin/prepdecrypt.sh
 on property:vendor.sys.listeners.registered=true
     start vendor.qseecom-hal-1-0
     start vendor.ssgtzd
+    start vendor.secure_element
+#   start vendor.keymint-strongbox
+    start weaver_hal_service
     start vendor.keymint-qti
     start vendor.gatekeeper-qti
 
 on property:ro.crypto.state=encrypted
     start prepdecrypt
 
-on property:crypto.ready=1
-    start vendor.secure_element
+# on property:crypto.ready=1
+#    start vendor.secure_element
 
 # Runs after decryption
 on property:twrp.all.users.decrypted=true
     stop keystore2
     stop vendor.secure_element
     stop se_omapi
+    stop weaver_hal_service
+    stop vendor.keymint-strongbox
     stop vendor.keymint-qti
     stop vendor.gatekeeper-qti
     stop vendor.ssgtzd
